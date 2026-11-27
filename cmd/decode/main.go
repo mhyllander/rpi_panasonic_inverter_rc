@@ -4,6 +4,7 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"strings"
 
 	"rpi_panasonic_inverter_rc/codec"
 	"rpi_panasonic_inverter_rc/logs"
@@ -17,13 +18,14 @@ type Options struct {
 }
 
 func printMessageDiff(prevS, curS string) {
-	diffS := "   "
+	var diffS strings.Builder
+	diffS.WriteString("   ")
 	cmp := false
 	for i := 0; i < len(curS); i++ {
 		if cmp && prevS[i] != curS[i] {
-			diffS += "^"
+			diffS.WriteString("^")
 		} else {
-			diffS += " "
+			diffS.WriteString(" ")
 		}
 		switch curS[i] {
 		case '[':
@@ -32,7 +34,7 @@ func printMessageDiff(prevS, curS string) {
 			cmp = false
 		}
 	}
-	fmt.Println(diffS)
+	fmt.Println(diffS.String())
 }
 
 func printParameters(msg *codec.Message) {

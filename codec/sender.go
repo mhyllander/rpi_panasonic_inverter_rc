@@ -128,7 +128,7 @@ func (sender *IrSender) openIrOutputFile() (*os.File, error) {
 // Prepare for sending by zeroing out all Mode2 type bits.
 func stripMode2Types(lircData *LircBuffer) {
 	ln := len(lircData.buf)
-	for i := 0; i < ln; i++ {
+	for i := range ln {
 		lircData.buf[i] = lircData.buf[i] & codecbase.L_LIRC_VALUE_MASK
 	}
 }

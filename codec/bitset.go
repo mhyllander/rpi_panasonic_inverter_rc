@@ -69,7 +69,7 @@ func (f *BitSet) ToByteString() string {
 	b := make([]byte, (f.n+7)/8)
 	f.bits.FillBytes(b)
 	s := ""
-	for i := 0; i < len(b); i++ {
+	for i := range b {
 		s += fmt.Sprintf("%#08b, ", b[i])
 	}
 	s, _ = strings.CutSuffix(s, ", ")

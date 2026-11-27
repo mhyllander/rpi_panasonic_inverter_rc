@@ -179,7 +179,7 @@ func saveConfig(conn *gorm.DB, rc, dbRc *codec.RcConfig) error {
 	// update current configuration, but timer on and off should only be updated if set
 	// mode settings should be updated, but fan speed should be ignored if Powerful or Quiet is set
 
-	updates := make(map[string]interface{})
+	updates := make(map[string]any)
 	if rc.Power != dbRc.Power {
 		updates["Power"] = rc.Power
 	}
@@ -225,12 +225,12 @@ func saveConfig(conn *gorm.DB, rc, dbRc *codec.RcConfig) error {
 		return result.Error
 	}
 
-	settings := make(map[string]interface{})
+	settings := make(map[string]any)
 	settings["Temperature"] = rc.Temperature
 	if rc.Powerful == codecbase.C_Powerful_Disabled && rc.Quiet == codecbase.C_Quiet_Disabled {
 		settings["FanSpeed"] = rc.FanSpeed
 	}
-	if result := conn.Model(&ModeSetting{}).Where(map[string]interface{}{"Mode": rc.Mode}).Updates(settings); result.Error != nil {
+	if result := conn.Model(&ModeSetting{}).Where(map[string]any{"Mode": rc.Mode}).Updates(settings); result.Error != nil {
 		return result.Error
 	}
 
@@ -246,7 +246,7 @@ func SetPower(power uint) error {
 	if result := myDb.First(&nc, 1); result.Error != nil {
 		return result.Error
 	}
-	if result := myDb.Model(&nc).Updates(map[string]interface{}{"Power": power}); result.Error != nil {
+	if result := myDb.Model(&nc).Updates(map[string]any{"Power": power}); result.Error != nil {
 		return result.Error
 	}
 	return nil
@@ -309,12 +309,12 @@ func GetJobSets() (*[]JobSet, error) {
 }
 
 func UpdateJobSet(jobset string, active bool) error {
-	return myDb.Model(&JobSet{}).Where("name = ?", jobset).Updates(map[string]interface{}{"Active": active}).Error
+	return myDb.Model(&JobSet{}).Where("name = ?", jobset).Updates(map[string]any{"Active": active}).Error
 }
 
 func GetActiveJobSets() (*[]JobSet, error) {
 	var jobsets []JobSet
-	if result := myDb.Where(map[string]interface{}{"Active": true}).Find(&jobsets); result.Error != nil {
+	if result := myDb.Where(map[string]any{"Active": true}).Find(&jobsets); result.Error != nil {
 		return nil, result.Error
 	}
 	return &jobsets, nil

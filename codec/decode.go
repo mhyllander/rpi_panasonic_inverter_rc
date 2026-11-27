@@ -170,7 +170,7 @@ func parsePanasonicFrame(lircData []uint32, pos int, nBits int, frame *Frame, op
 		slog.Debug("mark2 space not found")
 		return state
 	}
-	for i := 0; i < nBits; i++ {
+	for range nBits {
 		var space uint32
 		state = skipPulse(lircData, state.pos, codecbase.L_PANASONIC_PULSE)
 		if state.status != PARSE_OK {
